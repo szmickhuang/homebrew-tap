@@ -155,11 +155,16 @@ jobs:
           branch: bump-crush-${{ steps.sha.outputs.version_num }}
           delete-branch: true
 
-      - name: Enable auto-merge
+      - name: Merge pull request
         if: steps.check.outputs.up_to_date == 'false'
         run: |
           PR_URL="${{ steps.create-pr.outputs.pull-request-url }}"
-          echo "Enabling auto-merge on $PR_URL"
-          gh pr merge --auto --squash "$PR_URL"
+          echo "Merging $PR_URL"
+          # 2026-12-18: auto-merge 会因 "Pull request is in clean status" 直接失败，
+          # 改成直接 squash 合并；若仓库有必需检查未通过，则退回 auto-merge 排队。
+          if ! gh pr merge --squash --delete-branch "$PR_URL"; then
+            echo "Direct merge failed, falling back to auto-merge"
+            gh pr merge --auto --squash "$PR_URL"
+          fi
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
