@@ -1,9 +1,9 @@
 class Crush < Formula
   desc "AI-powered coding assistant for the terminal"
   homepage "https://github.com/charmbracelet/crush"
-  url "https://github.com/charmbracelet/crush/archive/refs/tags/v1.0.0.tar.gz"
+  url "https://github.com/charmbracelet/crush/archive/refs/tags/v1.1.0.tar.gz"
   # 不要单独写版号行，URL 里的 v0.77.0 brew 会自动推断
-  sha256 "c0acae1d1870bd524064de36ffad45f0c82e0dbab25a93949b2da75f7a8aadef"
+  sha256 "99a2e89e2aaa12e1161c87952a3139ba77311cfa4a11b13c2d3d9bfaf24a8ad4"
   license "MIT"
   head "https://github.com/charmbracelet/crush.git", branch: "main"
 
